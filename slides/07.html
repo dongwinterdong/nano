@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Slide 07 · 07 案例 招投标工程管理智能体</title>
+<meta charset="utf-8">
+<title>浙大纳米研究院对接方案 · 烛龙智元</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" id="__main_css">
+<script src="deck-stage.js"></script>
+<script>
+// ============================================================
+// AUTO-RELOAD — multi-strategy
+// 1) Poll styles.css contents (hash) — hot-swap <link> if changed
+// 2) Poll index.html contents (hash) — hard reload if changed
+// 3) Reload on tab focus / visibility change
+// ============================================================
+(function () {
+  if (window.top !== window.self) {
+    // running inside an iframe (preview pane) — still want to refresh
+  }
+
+  function hash(s) {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+    return h >>> 0;
+  }
+
+  const state = { 'styles.css': null, 'index.html': null };
+
+  async function fetchText(path) {
+    const r = await fetch(path + '?_v=' + Date.now(), { cache: 'no-store' });
+    return await r.text();
+  }
+
+  function hotSwapCSS() {
+    const link = document.getElementById('__main_css');
+    if (!link) return;
+    const fresh = link.cloneNode();
+    fresh.href = 'styles.css?_v=' + Date.now();
+    fresh.onload = () => { try { link.remove(); } catch (e) {} };
+    link.parentNode.insertBefore(fresh, link.nextSibling);
+    fresh.id = '__main_css';
+  }
+
+  async function poll() {
+    try {
+      const css = await fetchText('styles.css');
+      const cssHash = hash(css);
+      if (state['styles.css'] !== null && state['styles.css'] !== cssHash) {
+        console.log('[autoreload] styles.css changed — hot-swapping');
+        hotSwapCSS();
+      }
+      state['styles.css'] = cssHash;
+    } catch (e) {}
+    try {
+      const html = await fetchText('index.html');
+      const htmlHash = hash(html);
+      if (state['index.html'] !== null && state['index.html'] !== htmlHash) {
+        console.log('[autoreload] index.html changed — hard reloading');
+        location.reload();
+        return;
+      }
+      state['index.html'] = htmlHash;
+    } catch (e) {}
+  }
+
+  setInterval(poll, 1200);
+  poll();
+
+  // Strategy 3: when the user comes back to the tab, force re-poll immediately
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) poll();
+  });
+  window.addEventListener('focus', poll);
+})();
+</script>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+<section class="case-stat" data-label="07 案例 招投标工程管理智能体">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Case Study · A / 已验证能力</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">招投标工程管理智能体已被验证</h1>
+        <div class="subtitle">在某工程客户落地的智能体,18 个月运行数据。</div>
+      </div>
+      <div class="nums">
+        <div class="num"><div class="lbl">DOC INGESTED</div><div class="v">2000<span class="u">+ 份</span></div><div class="desc">复杂工程文档整理 / 多模态知识图谱</div></div>
+        <div class="num"><div class="lbl">ONBOARDING</div><div class="v">30<span class="u">分钟</span></div><div class="desc">新手按步骤引导即可上手</div></div>
+        <div class="num"><div class="lbl">EXPORT</div><div class="v">3<span class="u">分钟</span></div><div class="desc">一键导出排版精美的 Word 报告</div></div>
+      </div>
+      <div class="nums" style="margin-bottom:36px;">
+        <div class="num"><div class="lbl">EFFICIENCY</div><div class="v">+275<span class="u">%</span></div><div class="desc">总体效率提升,远超传统流程</div></div>
+        <div class="num"><div class="lbl">OMISSION RATE</div><div class="v">≤2<span class="u">%</span></div><div class="desc">AI 交叉核验,疏漏率压到 2% 内</div></div>
+        <div class="num"><div class="lbl">REUSE</div><div class="v">100<span class="u">%</span></div><div class="desc">能力可平移到中电天恒投标场景</div></div>
+      </div>
+      <div class="pipe">
+        <div class="step"><div class="n">STEP · 01</div><div class="t">创建</div><div class="d">输入项目信息,步骤引导式建模</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP · 02</div><div class="t">生成</div><div class="d">智能范围界定,法规库实时同步</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP · 03</div><div class="t">导出</div><div class="d">全自动格式化,3 分钟出 Word</div></div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 02 · Case Studies</span><span class="pn">07 / 16</span></div>
+  </section>
+</deck-stage>
+</body>
+</html>

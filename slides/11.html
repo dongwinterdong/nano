@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Slide 11 · 11 场景一 情报雷达智能体</title>
+<meta charset="utf-8">
+<title>浙大纳米研究院对接方案 · 烛龙智元</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" id="__main_css">
+<script src="deck-stage.js"></script>
+<script>
+// ============================================================
+// AUTO-RELOAD — multi-strategy
+// 1) Poll styles.css contents (hash) — hot-swap <link> if changed
+// 2) Poll index.html contents (hash) — hard reload if changed
+// 3) Reload on tab focus / visibility change
+// ============================================================
+(function () {
+  if (window.top !== window.self) {
+    // running inside an iframe (preview pane) — still want to refresh
+  }
+
+  function hash(s) {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+    return h >>> 0;
+  }
+
+  const state = { 'styles.css': null, 'index.html': null };
+
+  async function fetchText(path) {
+    const r = await fetch(path + '?_v=' + Date.now(), { cache: 'no-store' });
+    return await r.text();
+  }
+
+  function hotSwapCSS() {
+    const link = document.getElementById('__main_css');
+    if (!link) return;
+    const fresh = link.cloneNode();
+    fresh.href = 'styles.css?_v=' + Date.now();
+    fresh.onload = () => { try { link.remove(); } catch (e) {} };
+    link.parentNode.insertBefore(fresh, link.nextSibling);
+    fresh.id = '__main_css';
+  }
+
+  async function poll() {
+    try {
+      const css = await fetchText('styles.css');
+      const cssHash = hash(css);
+      if (state['styles.css'] !== null && state['styles.css'] !== cssHash) {
+        console.log('[autoreload] styles.css changed — hot-swapping');
+        hotSwapCSS();
+      }
+      state['styles.css'] = cssHash;
+    } catch (e) {}
+    try {
+      const html = await fetchText('index.html');
+      const htmlHash = hash(html);
+      if (state['index.html'] !== null && state['index.html'] !== htmlHash) {
+        console.log('[autoreload] index.html changed — hard reloading');
+        location.reload();
+        return;
+      }
+      state['index.html'] = htmlHash;
+    } catch (e) {}
+  }
+
+  setInterval(poll, 1200);
+  poll();
+
+  // Strategy 3: when the user comes back to the tab, force re-poll immediately
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) poll();
+  });
+  window.addEventListener('focus', poll);
+})();
+</script>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+<section class="scene-d" data-label="11 场景一 情报雷达智能体">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Scene · 01 / Intel Radar</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">把"找项目"变成 7×24 小时自动感知</h1>
+        <div class="subtitle">监测 → 评分 → 排序 → 推送,输出"是否值得跟进"。</div>
+      </div>
+      <div class="body-grid">
+        <div class="left">
+          <div class="lead">情报雷达智能体不止"抓信息",还会判断"值不值得跟进、为什么、谁来跟"。</div>
+          <div class="features">
+            <div class="feat"><span class="ix">F · 01</span><span class="txt">监测官方招标平台与权威信息源</span></div>
+            <div class="feat"><span class="ix">F · 02</span><span class="txt">关键词 + 规则库轮询,7×24 小时不停</span></div>
+            <div class="feat"><span class="ix">F · 03</span><span class="txt">相关性评分 + 优先级排序</span></div>
+            <div class="feat"><span class="ix">F · 04</span><span class="txt">结论:是否跟进 / 为什么 / 谁负责</span></div>
+            <div class="feat"><span class="ix">F · 05</span><span class="txt">企业微信、钉钉直推到对应跟进人</span></div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="mock mock-radar">
+            <div class="header"><div class="t">情报雷达 · 今日商机</div><div class="live">LIVE 监测中</div></div>
+            <div class="item"><div class="pri">P1</div><div class="ttl">国家电网某省公司变电站智能巡检系统采购<span class="src">SOURCE · 中国招标投标公共服务平台 · 14:32</span></div><div class="score">相关性<br><span class="pct">94%</span></div></div>
+            <div class="item"><div class="pri">P1</div><div class="ttl">某市供电公司配网自动化改造项目公开招标<span class="src">SOURCE · 政府采购网 · 11:08</span></div><div class="score">相关性<br><span class="pct">88%</span></div></div>
+            <div class="item"><div class="pri">P2</div><div class="ttl">省级电力交易中心数据中台建设公告<span class="src">SOURCE · 行业协会 · 09:51</span></div><div class="score">相关性<br><span class="pct">76%</span></div></div>
+            <div class="item"><div class="pri">P3</div><div class="ttl">某地能源局新型电力系统标准征求意见稿<span class="src">SOURCE · 政策门户 · 昨日</span></div><div class="score">相关性<br><span class="pct">62%</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 03 · Solution</span><span class="pn">11 / 16</span></div>
+  </section>
+</deck-stage>
+</body>
+</html>

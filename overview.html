@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>幻灯片总览 · 浙大纳米研究院对接方案</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --ink: #1c1c1c;
+    --ink-2: #4a4a4a;
+    --ink-3: #888;
+    --line: rgba(28,28,28,.12);
+    --red: #a8201a;
+    --card: #ffffff;
+    --serif: "Noto Serif SC", "Songti SC", serif;
+    --han: "Noto Sans SC", "PingFang SC", sans-serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: var(--han);
+    color: var(--ink);
+    padding: 56px 64px 96px;
+  }
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 28px;
+    margin-bottom: 48px;
+  }
+  header .eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: .22em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 48px;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    margin: 0;
+  }
+  header .meta {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-3);
+    letter-spacing: .14em;
+    text-align: right;
+  }
+  header .meta .v {
+    color: var(--ink);
+    font-size: 22px;
+    margin-top: 4px;
+  }
+  header .actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: .14em;
+  }
+  header .actions a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 10px 18px;
+    border: 1px solid var(--ink);
+    background: var(--card);
+  }
+  header .actions a:hover { background: var(--ink); color: var(--bg); }
+  header .actions a.primary { background: var(--red); color: #fff; border-color: var(--red); }
+  header .actions a.primary:hover { background: #861913; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 28px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform .15s ease, box-shadow .15s ease;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(28,28,28,.08);
+  }
+  .card .thumb {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #1a1a1a;
+    position: relative;
+  }
+  .card .thumb iframe {
+    width: 1920px;
+    height: 1080px;
+    border: 0;
+    transform-origin: 0 0;
+    transform: scale(.198);
+    pointer-events: none;
+  }
+  .card .body {
+    padding: 18px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+  }
+  .card .body .ix {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .22em;
+    color: var(--red);
+  }
+  .card .body .nm {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+  }
+  .card .open {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    color: #fff;
+    background: rgba(0,0,0,.55);
+    padding: 6px 10px;
+    text-transform: uppercase;
+    backdrop-filter: blur(4px);
+  }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .2em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+<script>
+// Auto-reload — hash-poll index.html so when slides change, this overview refreshes
+(function () {
+  function h(s){let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x)^s.charCodeAt(i);return x>>>0;}
+  let last = null;
+  async function tick() {
+    try {
+      const r = await fetch('index.html?_=' + Date.now(), { cache: 'no-store' });
+      const t = await r.text();
+      const k = h(t);
+      if (last !== null && last !== k) { location.reload(); return; }
+      last = k;
+    } catch(e){}
+  }
+  setInterval(tick, 1500);
+  tick();
+})();
+</script>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="eyebrow">Deck Overview · 总览</div>
+    <h1>浙大纳米研究院对接方案<br><span style="color: var(--red);">幻灯片索引</span></h1>
+  </div>
+  <div class="meta">
+    <div>16 SLIDES · 1920×1080</div>
+    <div class="v">2026 · Q2</div>
+  </div>
+  <div class="actions">
+    <a class="primary" href="index.html">▶ 全屏放映 (单页 deck)</a>
+    <a href="slides/01.html">打开第 1 页</a>
+    <a href="styles.css">查看 styles.css</a>
+  </div>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  <span>烛龙智元 · DragonAI</span>
+  <span>Overview · 16 / 16</span>
+</footer>
+
+<script>
+const SLIDES = [
+  { ix: '01', nm: '封面' },
+  { ix: '02', nm: '汇报逻辑' },
+  { ix: '03', nm: '中电天恒业务诊断' },
+  { ix: '04', nm: '痛点一 · 商机发现' },
+  { ix: '05', nm: '痛点二 · 标书编制' },
+  { ix: '06', nm: '痛点三 · 管理决策' },
+  { ix: '07', nm: '案例 · 招投标工程管理智能体' },
+  { ix: '08', nm: '案例 · NL2SQL 决策中枢' },
+  { ix: '09', nm: '解决方案总览' },
+  { ix: '10', nm: '数据进入中台' },
+  { ix: '11', nm: '场景一 · 情报雷达智能体' },
+  { ix: '12', nm: '场景二 · 投标协同智能体' },
+  { ix: '13', nm: '场景三 · 老板助手' },
+  { ix: '14', nm: '农村电商 AI 化' },
+  { ix: '15', nm: '合作路径' },
+  { ix: '16', nm: '结尾' },
+];
+const grid = document.getElementById('grid');
+for (const s of SLIDES) {
+  const a = document.createElement('a');
+  a.className = 'card';
+  a.href = `slides/${s.ix}.html`;
+  a.target = '_blank';
+  a.innerHTML = `
+    <div class="thumb"><iframe src="slides/${s.ix}.html" loading="lazy" scrolling="no"></iframe></div>
+    <span class="open">OPEN ↗</span>
+    <div class="body">
+      <span class="ix">SLIDE · ${s.ix} / 16</span>
+      <span class="nm">${s.nm}</span>
+    </div>
+  `;
+  grid.appendChild(a);
+}
+</script>
+</body>
+</html>

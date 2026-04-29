@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Slide 16 · 16 结尾</title>
+<meta charset="utf-8">
+<title>浙大纳米研究院对接方案 · 烛龙智元</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" id="__main_css">
+<script src="deck-stage.js"></script>
+<script>
+// ============================================================
+// AUTO-RELOAD — multi-strategy
+// 1) Poll styles.css contents (hash) — hot-swap <link> if changed
+// 2) Poll index.html contents (hash) — hard reload if changed
+// 3) Reload on tab focus / visibility change
+// ============================================================
+(function () {
+  if (window.top !== window.self) {
+    // running inside an iframe (preview pane) — still want to refresh
+  }
+
+  function hash(s) {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+    return h >>> 0;
+  }
+
+  const state = { 'styles.css': null, 'index.html': null };
+
+  async function fetchText(path) {
+    const r = await fetch(path + '?_v=' + Date.now(), { cache: 'no-store' });
+    return await r.text();
+  }
+
+  function hotSwapCSS() {
+    const link = document.getElementById('__main_css');
+    if (!link) return;
+    const fresh = link.cloneNode();
+    fresh.href = 'styles.css?_v=' + Date.now();
+    fresh.onload = () => { try { link.remove(); } catch (e) {} };
+    link.parentNode.insertBefore(fresh, link.nextSibling);
+    fresh.id = '__main_css';
+  }
+
+  async function poll() {
+    try {
+      const css = await fetchText('styles.css');
+      const cssHash = hash(css);
+      if (state['styles.css'] !== null && state['styles.css'] !== cssHash) {
+        console.log('[autoreload] styles.css changed — hot-swapping');
+        hotSwapCSS();
+      }
+      state['styles.css'] = cssHash;
+    } catch (e) {}
+    try {
+      const html = await fetchText('index.html');
+      const htmlHash = hash(html);
+      if (state['index.html'] !== null && state['index.html'] !== htmlHash) {
+        console.log('[autoreload] index.html changed — hard reloading');
+        location.reload();
+        return;
+      }
+      state['index.html'] = htmlHash;
+    } catch (e) {}
+  }
+
+  setInterval(poll, 1200);
+  poll();
+
+  // Strategy 3: when the user comes back to the tab, force re-poll immediately
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) poll();
+  });
+  window.addEventListener('focus', poll);
+})();
+</script>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+<section class="close" data-label="16 结尾">
+    <div class="br"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br2"></i></div>
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <span class="eyebrow">Closing · 下一步</span>
+      <h1>从资料对接<br>到<span class="red">可落地试点</span></h1>
+      <div class="sub">以中电天恒为企业智能体样板,以农村电商为社会价值延展场景。</div>
+
+      <div class="duo">
+        <div class="pillar">
+          <div class="facet"></div>
+          <div class="ov">PILLAR · 01 / Enterprise</div>
+          <h3>企业智能体样板</h3>
+          <div class="d">以中电天恒为首个落地客户,跑通情报雷达 / 投标协同 / 老板助手三场景,沉淀可复制方法论。</div>
+        </div>
+        <div class="pillar">
+          <div class="facet"></div>
+          <div class="ov">PILLAR · 02 / Social</div>
+          <h3>农村电商延展</h3>
+          <div class="d">与浙大纳米研究院联合,把企业智能体能力下沉到农户与合作社,让数字红利触达更多人。</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>烛龙智元 · DragonAI / Thank you</span><span class="pn">16 / 16</span></div>
+  </section>
+</deck-stage>
+</body>
+</html>

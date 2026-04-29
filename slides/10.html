@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Slide 10 · 10 数据进入中台</title>
+<meta charset="utf-8">
+<title>浙大纳米研究院对接方案 · 烛龙智元</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" id="__main_css">
+<script src="deck-stage.js"></script>
+<script>
+// ============================================================
+// AUTO-RELOAD — multi-strategy
+// 1) Poll styles.css contents (hash) — hot-swap <link> if changed
+// 2) Poll index.html contents (hash) — hard reload if changed
+// 3) Reload on tab focus / visibility change
+// ============================================================
+(function () {
+  if (window.top !== window.self) {
+    // running inside an iframe (preview pane) — still want to refresh
+  }
+
+  function hash(s) {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+    return h >>> 0;
+  }
+
+  const state = { 'styles.css': null, 'index.html': null };
+
+  async function fetchText(path) {
+    const r = await fetch(path + '?_v=' + Date.now(), { cache: 'no-store' });
+    return await r.text();
+  }
+
+  function hotSwapCSS() {
+    const link = document.getElementById('__main_css');
+    if (!link) return;
+    const fresh = link.cloneNode();
+    fresh.href = 'styles.css?_v=' + Date.now();
+    fresh.onload = () => { try { link.remove(); } catch (e) {} };
+    link.parentNode.insertBefore(fresh, link.nextSibling);
+    fresh.id = '__main_css';
+  }
+
+  async function poll() {
+    try {
+      const css = await fetchText('styles.css');
+      const cssHash = hash(css);
+      if (state['styles.css'] !== null && state['styles.css'] !== cssHash) {
+        console.log('[autoreload] styles.css changed — hot-swapping');
+        hotSwapCSS();
+      }
+      state['styles.css'] = cssHash;
+    } catch (e) {}
+    try {
+      const html = await fetchText('index.html');
+      const htmlHash = hash(html);
+      if (state['index.html'] !== null && state['index.html'] !== htmlHash) {
+        console.log('[autoreload] index.html changed — hard reloading');
+        location.reload();
+        return;
+      }
+      state['index.html'] = htmlHash;
+    } catch (e) {}
+  }
+
+  setInterval(poll, 1200);
+  poll();
+
+  // Strategy 3: when the user comes back to the tab, force re-poll immediately
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) poll();
+  });
+  window.addEventListener('focus', poll);
+})();
+</script>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+<section class="pipeline" data-label="10 数据进入中台">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Pipeline · 数据治理</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">先把企业经验变成可复用资产</h1>
+        <div class="subtitle">收集 1–2 年历史资料,清洗 → 脱敏 → 向量化 → 注入知识库。</div>
+      </div>
+
+      <div class="top">
+        <div>
+          <div class="col-h">Inputs · 收集对象</div>
+          <div class="inputs">
+            <div class="input"><div class="pin"></div><div class="nm">1–2 年历史标书</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">资质证书全套</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">产品手册 / 标准方案</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">招标平台与关键词</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">投标流程与岗位名单</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">报价逻辑与历史成单</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="col-h">Method · 收集方式</div>
+          <div class="inputs">
+            <div class="input"><div class="pin"></div><div class="nm">驻场调研,业务专家共创</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">盘点共享盘与业务系统</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">骨干访谈,沉淀隐性经验</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">分类签收,留痕可审计</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow">
+        <div class="col-h">Pipeline · 处理流程</div>
+        <div class="flow-row" style="margin-top:18px;">
+          <div class="flow-step"><div class="ix">01</div><div class="nm">收集</div><div class="en">COLLECT</div></div>
+          <div class="flow-step"><div class="ix">02</div><div class="nm">清洗</div><div class="en">CLEAN</div></div>
+          <div class="flow-step"><div class="ix">03</div><div class="nm">分类</div><div class="en">CLASSIFY</div></div>
+          <div class="flow-step"><div class="ix">04</div><div class="nm">脱敏</div><div class="en">REDACT</div></div>
+          <div class="flow-step"><div class="ix">05</div><div class="nm">向量化</div><div class="en">VECTORIZE</div></div>
+          <div class="flow-step"><div class="ix">06</div><div class="nm">入库</div><div class="en">INJECT</div></div>
+        </div>
+        <div class="results">
+          <div class="result"><div class="k">行文风格 · STYLE</div><div class="v">历史标书训练模型语气与报价逻辑</div></div>
+          <div class="result"><div class="k">核查规则 · RULES</div><div class="v">资质证书 → 自动化合规检查规则库</div></div>
+          <div class="result"><div class="k">语料底座 · CORPUS</div><div class="v">产品手册作为方案生成的基础语料</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 03 · Solution</span><span class="pn">10 / 16</span></div>
+  </section>
+</deck-stage>
+</body>
+</html>

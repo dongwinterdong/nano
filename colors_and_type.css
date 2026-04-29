@@ -1,0 +1,467 @@
+/* ============================================================
+   DragonAI (烛龙智元) · Design Tokens · v2
+   东方力量 × 现代智能 — Eastern force, modern tech.
+   Color, type, spacing, motion, tech-layer utilities.
+   ============================================================ */
+
+:root {
+  /* ---------- BRAND PALETTE ---------- */
+  /* Dragon Red — pulled from the logo. The single brand voice. */
+  --da-red-950: #3D0807;
+  --da-red-900: #5C0F0C;
+  --da-red-800: #7A1714;
+  --da-red-700: #8B1A1A;
+  --da-red-600: #A8201A;     /* PRIMARY brand red */
+  --da-red-500: #C0241D;
+  --da-red-400: #D24A3F;
+  --da-red-300: #E58A82;
+  --da-red-200: #F0BAB5;
+  --da-red-100: #F4DCDA;
+  --da-red-050: #FBEFEE;
+
+  /* Flame Orange — accent only, motion / dynamic / heat. */
+  --da-orange-700: #C73E10;
+  --da-orange-600: #E94E1B;
+  --da-orange-500: #F26A1E;
+  --da-orange-400: #F39200;  /* warm gold flame tip */
+  --da-orange-300: #F8B05A;
+  --da-orange-100: #FCE7D6;
+
+  /* ---------- BASE / NEUTRALS (warm paper) ---------- */
+  --da-bg:        #FAF7F2;
+  --da-bg-2:      #F3EEE6;
+  --da-bg-3:      #EAE3D8;
+  --da-bg-4:      #DDD4C4;
+  --da-paper:     #FFFFFF;
+  --da-vellum:    #FCFAF5;     /* slightly creamier than bg, for layered cards */
+
+  --da-ink:       #161614;
+  --da-ink-1:     #2B2B2B;
+  --da-ink-2:     #5C5C5C;
+  --da-ink-3:     #8A8580;
+  --da-ink-4:     #BFB9B0;
+  --da-ink-5:     #E4DED3;     /* hairline level neutral */
+
+  --da-line:        #E4DED3;
+  --da-line-2:      #D4CCBE;
+  --da-line-strong: #2B2B2B;
+  --da-line-red:    rgba(168,32,26,0.32);
+
+  /* ---------- SEMANTIC ---------- */
+  --da-fg:        var(--da-ink-1);
+  --da-fg-muted:  var(--da-ink-2);
+  --da-fg-subtle: var(--da-ink-3);
+  --da-fg-onRed:  #FAF7F2;
+  --da-accent:    var(--da-red-600);
+  --da-accent-hi: var(--da-orange-600);
+  --da-success:   var(--da-ink-1);
+  --da-warning:   var(--da-ink-1);
+  --da-danger:    var(--da-red-600);
+  --da-info:      var(--da-bg-3);
+
+  /* ---------- TYPOGRAPHY ---------- */
+  --da-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --da-font-sans:  "Inter", "Noto Sans SC", "Source Han Sans SC", -apple-system, "Helvetica Neue", "PingFang SC", system-ui, sans-serif;
+  --da-font-han:   "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --da-font-mono:  "JetBrains Mono", "SF Mono", "Menlo", monospace;
+
+  --da-fs-display: clamp(56px, 7vw, 112px);
+  --da-fs-h1:      clamp(36px, 4vw, 56px);
+  --da-fs-h2:      clamp(28px, 2.6vw, 40px);
+  --da-fs-h3:      22px;
+  --da-fs-h4:      18px;
+  --da-fs-body:    16px;
+  --da-fs-small:   14px;
+  --da-fs-caption: 12px;
+  --da-fs-overline: 11px;
+
+  --da-lh-tight:  1.04;
+  --da-lh-snug:   1.25;
+  --da-lh-body:   1.65;
+
+  --da-track-tight: -0.024em;
+  --da-track-body:  0;
+  --da-track-overline: 0.22em;
+  --da-track-mono: 0.06em;
+
+  /* ---------- SPACING (8pt + 4pt half steps) ---------- */
+  --da-s-1: 4px;
+  --da-s-2: 8px;
+  --da-s-3: 12px;
+  --da-s-4: 16px;
+  --da-s-5: 24px;
+  --da-s-6: 32px;
+  --da-s-7: 48px;
+  --da-s-8: 64px;
+  --da-s-9: 96px;
+  --da-s-10: 128px;
+
+  /* ---------- RADII ---------- */
+  --da-r-0: 0px;
+  --da-r-1: 2px;
+  --da-r-2: 4px;
+  --da-r-3: 8px;
+  --da-r-pill: 999px;
+
+  /* ---------- BORDERS ---------- */
+  --da-border-thin:    1px solid var(--da-line);
+  --da-border-medium:  1px solid var(--da-line-2);
+  --da-border-strong:  1px solid var(--da-ink-1);
+  --da-border-accent:  2px solid var(--da-red-600);
+
+  /* ---------- SHADOWS (very restrained, warm) ---------- */
+  --da-shadow-1: 0 1px 0 rgba(43,43,43,0.04), 0 1px 2px rgba(43,43,43,0.06);
+  --da-shadow-2: 0 2px 4px rgba(43,43,43,0.06), 0 8px 24px -8px rgba(43,43,43,0.10);
+  --da-shadow-3: 0 12px 32px -12px rgba(92,15,12,0.18);
+  --da-shadow-red: 0 8px 28px -10px rgba(168,32,26,0.32);
+
+  /* ---------- MOTION ---------- */
+  --da-ease-sharp:    cubic-bezier(0.2, 0.0, 0.0, 1.0);
+  --da-ease-standard: cubic-bezier(0.4, 0.0, 0.2, 1.0);
+  --da-ease-out:      cubic-bezier(0, 0, 0.2, 1);
+  --da-dur-fast: 120ms;
+  --da-dur-base: 200ms;
+  --da-dur-slow: 360ms;
+
+  /* ---------- LAYOUT ---------- */
+  --da-page-max: 1280px;
+  --da-gutter:   var(--da-s-7);
+
+  /* ---------- TECH LAYER (light surfaces only) ---------- */
+  --da-grid-line:        rgba(43,43,43,0.05);
+  --da-grid-line-strong: rgba(168,32,26,0.10);
+  --da-grid:
+    linear-gradient(to right,  var(--da-grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(to bottom, var(--da-grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--da-bg);
+  --da-grid-warm:
+    linear-gradient(to right,  var(--da-grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(to bottom, var(--da-grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    radial-gradient(1000px 500px at 88% -10%, rgba(168,32,26,0.08), transparent 60%),
+    var(--da-bg);
+  --da-grid-fine:
+    linear-gradient(to right,  rgba(43,43,43,0.04) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(to bottom, rgba(43,43,43,0.04) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--da-bg);
+  --da-dot-grid:
+    radial-gradient(circle at 1px 1px, rgba(43,43,43,0.10) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    var(--da-bg);
+  --da-paper-grain:
+    radial-gradient(circle at 12% 18%, rgba(168,32,26,0.04), transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(233,78,27,0.04), transparent 40%),
+    var(--da-bg);
+
+  /* Diagonal cross-hatch — for "blocked / placeholder" surfaces */
+  --da-hatch:
+    repeating-linear-gradient(135deg,
+      transparent 0 6px,
+      rgba(168,32,26,0.10) 6px 7px);
+
+  /* Geometric scan line — for tech-y empty / loading states */
+  --da-scanline:
+    repeating-linear-gradient(0deg,
+      transparent 0 3px,
+      rgba(43,43,43,0.04) 3px 4px);
+
+  /* Warm vignette wash for hero panels */
+  --da-wash-warm:
+    radial-gradient(800px 500px at 100% 0%, rgba(168,32,26,0.10), transparent 60%),
+    radial-gradient(600px 400px at 0% 100%, rgba(243,146,0,0.06), transparent 60%);
+
+  /* Header spotlight — gentle red halo */
+  --da-spotlight-red:
+    radial-gradient(360px 180px at 50% 0%, rgba(168,32,26,0.10), transparent 70%);
+}
+
+/* ============================================================
+   TECH LAYER · UTILITIES (light-only)
+   ============================================================ */
+
+.da-grid       { background: var(--da-grid); }
+.da-grid-warm  { background: var(--da-grid-warm); }
+.da-grid-fine  { background: var(--da-grid-fine); }
+.da-dot-grid   { background: var(--da-dot-grid); }
+.da-paper-grain{ background: var(--da-paper-grain); }
+.da-hatch      { background-image: var(--da-hatch); }
+.da-scanline   { background-image: var(--da-scanline); }
+.da-wash-warm  { background-image: var(--da-wash-warm); }
+
+/* Corner brackets — frame any element with red [ ] marks */
+.da-bracket { position: relative; }
+.da-bracket::before,
+.da-bracket::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--da-red-600);
+  pointer-events: none;
+}
+.da-bracket::before { top: -6px;    left: -6px;  border-right: 0; border-bottom: 0; }
+.da-bracket::after  { bottom: -6px; right: -6px; border-left:  0; border-top:    0; }
+
+/* Four-corner brackets — used inside hero frames */
+.da-frame4 { position: relative; }
+.da-frame4 > .c { position: absolute; width: 16px; height: 16px; border: 1.5px solid var(--da-red-600); pointer-events: none; }
+.da-frame4 > .c.tl { top: 0;    left: 0;  border-right: 0; border-bottom: 0; }
+.da-frame4 > .c.tr { top: 0;    right: 0; border-left:  0; border-bottom: 0; }
+.da-frame4 > .c.bl { bottom: 0; left: 0;  border-right: 0; border-top: 0; }
+.da-frame4 > .c.br { bottom: 0; right: 0; border-left:  0; border-top: 0; }
+
+/* Tech-style monospace eyebrow with leading red diamond */
+.da-tech-tag {
+  font-family: var(--da-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--da-red-600);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.da-tech-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--da-red-600);
+  display: inline-block;
+  transform: rotate(45deg);
+}
+
+/* Telemetry rule — hairline + hard red ticks */
+.da-tech-rule {
+  height: 1px;
+  background: var(--da-line);
+  position: relative;
+  margin: 24px 0;
+}
+.da-tech-rule::before,
+.da-tech-rule::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: var(--da-red-600);
+}
+.da-tech-rule::before { left: 0; }
+.da-tech-rule::after  { left: 64px; }
+
+/* Telemetry strip — tick marks at 0/25/50/75/100% along a baseline */
+.da-tick-strip {
+  position: relative;
+  height: 12px;
+  border-bottom: 1px solid var(--da-line);
+}
+.da-tick-strip > i {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 8px;
+  background: var(--da-ink-3);
+}
+.da-tick-strip > i.lg { height: 12px; background: var(--da-red-600); }
+
+/* Coordinate label — tiny mono caption next to UI groups */
+.da-coord {
+  font-family: var(--da-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.10em;
+  color: var(--da-ink-3);
+}
+
+/* Mono data value (KPI) — red on paper, no glow */
+.da-data {
+  font-family: var(--da-font-mono);
+  font-weight: 500;
+  color: var(--da-red-600);
+  letter-spacing: -0.01em;
+}
+.da-data .u {
+  color: var(--da-ink-3);
+  margin-left: 4px;
+  font-size: 0.55em;
+}
+
+/* Live signal dot — red, paper, gentle pulse */
+.da-live {
+  width: 8px; height: 8px;
+  background: var(--da-red-600);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 0 rgba(168,32,26,0.4);
+  animation: da-pulse 2.2s cubic-bezier(0.2,0,0,1) infinite;
+}
+@keyframes da-pulse { 50% { box-shadow: 0 0 0 6px rgba(168,32,26,0); } }
+
+/* Diamond glyph — recurring brand mark used as inline ornament */
+.da-diamond { display:inline-block; width:6px; height:6px; background: var(--da-red-600); transform: rotate(45deg); }
+.da-diamond.lg { width:10px; height:10px; }
+
+/* Vertical accent — a 2px red pin used to tag list items */
+.da-pin { width: 2px; min-height: 12px; background: var(--da-red-600); display: inline-block; }
+
+/* Number plate — large mono number on warm card */
+.da-numplate {
+  font-family: var(--da-font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--da-red-600);
+  border: 1px solid var(--da-red-600);
+  padding: 3px 8px;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+/* Stamp — a square serif numeral, like a chop mark */
+.da-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  background: var(--da-red-600);
+  color: var(--da-bg);
+  font-family: var(--da-font-serif);
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* ============================================================
+   BASE / SEMANTIC ELEMENTS
+   ============================================================ */
+html, body {
+  background: var(--da-bg);
+  color: var(--da-fg);
+  font-family: var(--da-font-sans);
+  font-size: var(--da-fs-body);
+  line-height: var(--da-lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.da-display {
+  font-family: var(--da-font-serif);
+  font-weight: 900;
+  font-size: var(--da-fs-display);
+  line-height: var(--da-lh-tight);
+  letter-spacing: var(--da-track-tight);
+  color: var(--da-ink);
+}
+
+h1, .da-h1 {
+  font-family: var(--da-font-serif);
+  font-weight: 700;
+  font-size: var(--da-fs-h1);
+  line-height: var(--da-lh-tight);
+  letter-spacing: var(--da-track-tight);
+  color: var(--da-ink);
+}
+
+h2, .da-h2 {
+  font-family: var(--da-font-han);
+  font-weight: 700;
+  font-size: var(--da-fs-h2);
+  line-height: var(--da-lh-snug);
+  letter-spacing: var(--da-track-tight);
+  color: var(--da-ink-1);
+}
+
+h3, .da-h3 {
+  font-family: var(--da-font-han);
+  font-weight: 600;
+  font-size: var(--da-fs-h3);
+  line-height: var(--da-lh-snug);
+  color: var(--da-ink-1);
+}
+
+h4, .da-h4 {
+  font-family: var(--da-font-han);
+  font-weight: 500;
+  font-size: var(--da-fs-h4);
+  line-height: var(--da-lh-snug);
+  color: var(--da-ink-1);
+}
+
+p, .da-p {
+  font-family: var(--da-font-sans);
+  font-size: var(--da-fs-body);
+  line-height: var(--da-lh-body);
+  color: var(--da-ink-1);
+  max-width: 64ch;
+}
+
+.da-lede {
+  font-family: var(--da-font-han);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--da-ink-2);
+  max-width: 60ch;
+}
+
+.da-small  { font-size: var(--da-fs-small); color: var(--da-ink-2); }
+.da-caption{ font-size: var(--da-fs-caption); color: var(--da-ink-3); }
+
+.da-overline {
+  font-family: var(--da-font-sans);
+  font-size: var(--da-fs-overline);
+  font-weight: 600;
+  letter-spacing: var(--da-track-overline);
+  text-transform: uppercase;
+  color: var(--da-red-600);
+}
+
+.da-overline-mono {
+  font-family: var(--da-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--da-ink-3);
+}
+
+code, .da-code {
+  font-family: var(--da-font-mono);
+  font-size: 0.92em;
+  background: var(--da-bg-2);
+  padding: 1px 6px;
+  border-radius: var(--da-r-1);
+  color: var(--da-ink-1);
+}
+
+/* Anchors */
+.da-link {
+  color: var(--da-red-600);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  transition: color var(--da-dur-fast) var(--da-ease-sharp);
+}
+.da-link:hover { color: var(--da-orange-600); }
+
+/* Section accent — single decisive red bar */
+.da-accent-bar {
+  display: inline-block;
+  width: 36px;
+  height: 3px;
+  background: var(--da-red-600);
+  margin-bottom: var(--da-s-4);
+}
+.da-accent-bar.long { width: 64px; }
+.da-accent-bar.short { width: 24px; }
+
+/* Geometric facet decoration — used very sparingly */
+.da-facet-corner {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 24px 24px 0;
+  border-color: transparent var(--da-red-600) transparent transparent;
+  top: 0; right: 0;
+}
+.da-facet-corner.lg { border-width: 0 40px 40px 0; }
+.da-facet-corner.bl { top:auto; right:auto; bottom:0; left:0; border-width: 40px 0 0 40px; border-color: transparent transparent transparent var(--da-red-600); }

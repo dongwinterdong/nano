@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Slide 01 · 01 封面</title>
+<meta charset="utf-8">
+<title>浙大纳米研究院对接方案 · 烛龙智元</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" id="__main_css">
+<script src="deck-stage.js"></script>
+<script>
+// ============================================================
+// AUTO-RELOAD — multi-strategy
+// 1) Poll styles.css contents (hash) — hot-swap <link> if changed
+// 2) Poll index.html contents (hash) — hard reload if changed
+// 3) Reload on tab focus / visibility change
+// ============================================================
+(function () {
+  if (window.top !== window.self) {
+    // running inside an iframe (preview pane) — still want to refresh
+  }
+
+  function hash(s) {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+    return h >>> 0;
+  }
+
+  const state = { 'styles.css': null, 'index.html': null };
+
+  async function fetchText(path) {
+    const r = await fetch(path + '?_v=' + Date.now(), { cache: 'no-store' });
+    return await r.text();
+  }
+
+  function hotSwapCSS() {
+    const link = document.getElementById('__main_css');
+    if (!link) return;
+    const fresh = link.cloneNode();
+    fresh.href = 'styles.css?_v=' + Date.now();
+    fresh.onload = () => { try { link.remove(); } catch (e) {} };
+    link.parentNode.insertBefore(fresh, link.nextSibling);
+    fresh.id = '__main_css';
+  }
+
+  async function poll() {
+    try {
+      const css = await fetchText('styles.css');
+      const cssHash = hash(css);
+      if (state['styles.css'] !== null && state['styles.css'] !== cssHash) {
+        console.log('[autoreload] styles.css changed — hot-swapping');
+        hotSwapCSS();
+      }
+      state['styles.css'] = cssHash;
+    } catch (e) {}
+    try {
+      const html = await fetchText('index.html');
+      const htmlHash = hash(html);
+      if (state['index.html'] !== null && state['index.html'] !== htmlHash) {
+        console.log('[autoreload] index.html changed — hard reloading');
+        location.reload();
+        return;
+      }
+      state['index.html'] = htmlHash;
+    } catch (e) {}
+  }
+
+  setInterval(poll, 1200);
+  poll();
+
+  // Strategy 3: when the user comes back to the tab, force re-poll immediately
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) poll();
+  });
+  window.addEventListener('focus', poll);
+})();
+</script>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+<section class="cover" data-label="01 封面">
+    <img class="dragon" src="assets/logo-dragonai-tight.png?v=2" alt="">
+    <div class="br"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="coord">SYS · 01 / 1920×1080 / 2026.Q2</div>
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png" alt=""><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div>
+        <span class="eyebrow">Vertical AI · 对接方案</span>
+        <h1 class="display">浙大纳米研究院<br><span class="red">对接方案</span></h1>
+        <div class="sub-en">面向中电天恒的企业智能体与农村电商 AI 化探索<br><span style="color: var(--da-ink-3); font-family: var(--da-font-mono); font-size: 18px; letter-spacing: .14em;">An agent platform for Z-D Tianheng &nbsp;·&nbsp; Rural e-commerce AI exploration</span></div>
+        <div class="tags">
+          <span class="tag"><span class="num">01</span>招投标智能体</span>
+          <span class="tag"><span class="num">02</span>企业数据中台</span>
+          <span class="tag"><span class="num">03</span>农村电商 AI</span>
+        </div>
+      </div>
+      <div class="meta">
+        <div><div class="k">Document</div><div class="v">对接汇报 · Pitch Deck</div></div>
+        <div><div class="k">Audience</div><div class="v">浙大纳米研究院</div></div>
+        <div><div class="k">Version</div><div class="v">2026 · Q2</div></div>
+        <div><div class="k">Confidential</div><div class="v">仅限受邀方阅览</div></div>
+      </div>
+    </div>
+  </section>
+</deck-stage>
+</body>
+</html>

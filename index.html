@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>浙大纳米研究院对接方案 · 烛龙智元</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" id="__main_css">
+<script src="deck-stage.js"></script>
+<script>
+// ============================================================
+// AUTO-RELOAD — multi-strategy
+// 1) Poll styles.css contents (hash) — hot-swap <link> if changed
+// 2) Poll index.html contents (hash) — hard reload if changed
+// 3) Reload on tab focus / visibility change
+// ============================================================
+(function () {
+  if (window.top !== window.self) {
+    // running inside an iframe (preview pane) — still want to refresh
+  }
+
+  function hash(s) {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+    return h >>> 0;
+  }
+
+  const state = { 'styles.css': null, 'index.html': null };
+
+  async function fetchText(path) {
+    const r = await fetch(path + '?_v=' + Date.now(), { cache: 'no-store' });
+    return await r.text();
+  }
+
+  function hotSwapCSS() {
+    const link = document.getElementById('__main_css');
+    if (!link) return;
+    const fresh = link.cloneNode();
+    fresh.href = 'styles.css?_v=' + Date.now();
+    fresh.onload = () => { try { link.remove(); } catch (e) {} };
+    link.parentNode.insertBefore(fresh, link.nextSibling);
+    fresh.id = '__main_css';
+  }
+
+  async function poll() {
+    try {
+      const css = await fetchText('styles.css');
+      const cssHash = hash(css);
+      if (state['styles.css'] !== null && state['styles.css'] !== cssHash) {
+        console.log('[autoreload] styles.css changed — hot-swapping');
+        hotSwapCSS();
+      }
+      state['styles.css'] = cssHash;
+    } catch (e) {}
+    try {
+      const html = await fetchText('index.html');
+      const htmlHash = hash(html);
+      if (state['index.html'] !== null && state['index.html'] !== htmlHash) {
+        console.log('[autoreload] index.html changed — hard reloading');
+        location.reload();
+        return;
+      }
+      state['index.html'] = htmlHash;
+    } catch (e) {}
+  }
+
+  setInterval(poll, 1200);
+  poll();
+
+  // Strategy 3: when the user comes back to the tab, force re-poll immediately
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) poll();
+  });
+  window.addEventListener('focus', poll);
+})();
+</script>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- 01 COVER -->
+  <section class="cover" data-label="01 封面">
+    <img class="dragon" src="assets/logo-dragonai-tight.png?v=2" alt="">
+    <div class="br"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="coord">SYS · 01 / 1920×1080 / 2026.Q2</div>
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png" alt=""><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div>
+        <span class="eyebrow">Vertical AI · 对接方案</span>
+        <h1 class="display">浙大纳米研究院<br><span class="red">对接方案</span></h1>
+        <div class="sub-en">面向中电天恒的企业智能体与农村电商 AI 化探索<br><span style="color: var(--da-ink-3); font-family: var(--da-font-mono); font-size: 18px; letter-spacing: .14em;">An agent platform for Z-D Tianheng &nbsp;·&nbsp; Rural e-commerce AI exploration</span></div>
+        <div class="tags">
+          <span class="tag"><span class="num">01</span>招投标智能体</span>
+          <span class="tag"><span class="num">02</span>企业数据中台</span>
+          <span class="tag"><span class="num">03</span>农村电商 AI</span>
+        </div>
+      </div>
+      <div class="meta">
+        <div><div class="k">Document</div><div class="v">对接汇报 · Pitch Deck</div></div>
+        <div><div class="k">Audience</div><div class="v">浙大纳米研究院</div></div>
+        <div><div class="k">Version</div><div class="v">2026 · Q2</div></div>
+        <div><div class="k">Confidential</div><div class="v">仅限受邀方阅览</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 AGENDA -->
+  <section class="agenda" data-label="02 汇报逻辑">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <div>
+          <span class="eyebrow">Agenda · 汇报逻辑</span>
+          <div class="bar" style="margin-top:24px;"></div>
+          <h1 class="t">从业务痛点<br>到可落地试点</h1>
+          <div class="subtitle">五个章节,串起诊断 → 案例 → 方案 → 延展 → 路径。</div>
+        </div>
+        <div class="num-big">05</div>
+      </div>
+      <div class="grid">
+        <div class="row"><span class="n">01</span><span class="label">中电天恒业务诊断</span><span class="meta">Diagnosis · 03–06</span></div>
+        <div class="row"><span class="n">02</span><span class="label">烛龙既有案例能力</span><span class="meta">Case Studies · 07–08</span></div>
+        <div class="row"><span class="n">03</span><span class="label">智能体中台解决方案</span><span class="meta">Solution · 09–13</span></div>
+        <div class="row"><span class="n">04</span><span class="label">农村电商 AI 化方向</span><span class="meta">Rural · 14</span></div>
+        <div class="row"><span class="n">05</span><span class="label">联合试点合作路径</span><span class="meta">Roadmap · 15–16</span></div>
+        <div class="row" style="visibility:hidden"><span class="n"></span><span class="label"></span><span class="meta"></span></div>
+      </div>
+    </div>
+    <div class="foot"><span>烛龙智元 · DragonAI</span><span class="pn">02 / 16</span></div>
+  </section>
+
+  <!-- 03 DIAGNOSIS -->
+  <section class="diag" data-label="03 中电天恒业务诊断">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Diagnosis · 业务诊断</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">三类瓶颈正在限制业务效率</h1>
+        <div class="subtitle">信息、投标、管理三个环节,缺少一个统一的智能入口。</div>
+      </div>
+      <div class="three">
+        <div class="card"><div class="facet"></div><div class="num">PAIN · 01 / 情报</div><h3>商机发现<br>依赖人工</h3><div class="desc">招标公告、行业新闻、政策标准全靠人工搜集;信息碎片化,难以快速转成业务线索。</div><div class="pin">关键词 · 流失 / 滞后</div></div>
+        <div class="card"><div class="facet"></div><div class="num">PAIN · 02 / 投标</div><h3>标书编制<br>风险高</h3><div class="desc">资质有效期、技术参数、商务条款反复核对;人工审核易遗漏,合规与废标风险叠加。</div><div class="pin">关键词 · 遗漏 / 废标</div></div>
+        <div class="card"><div class="facet"></div><div class="num">PAIN · 03 / 管理</div><h3>管理决策<br>缺统一入口</h3><div class="desc">外部情报、内部项目、历史文档分散在多个系统与部门,管理层无法快速获得可信答案。</div><div class="pin">关键词 · 孤岛 / 滞回</div></div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 01 · Diagnosis</span><span class="pn">03 / 16</span></div>
+  </section>
+
+  <!-- 04 PAIN 1 -->
+  <section class="pain" data-label="04 痛点一 商机发现">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <div>
+          <span class="eyebrow">Painpoint · 01 / 情报</span>
+          <div class="bar" style="margin-top:24px;"></div>
+          <h1 class="t">商机发现慢,重要线索容易流失</h1>
+          <div class="subtitle">人工搜集招标公告、行业新闻、政策标准,信息碎片化,难以转成业务线索。</div>
+        </div>
+        <div class="stamp">P-01 · INTEL</div>
+      </div>
+      <div class="compare">
+        <div class="col before">
+          <div class="ov">现状 · Manual scouting</div>
+          <h2>人工检索链路</h2>
+          <div class="step"><span class="ix">01</span><span>每日轮巡多个招标平台,人工抓取公告</span></div>
+          <div class="step"><span class="ix">02</span><span>口口相传的行业小道消息,缺少系统留痕</span></div>
+          <div class="step"><span class="ix">03</span><span>关键政策与标准散落在 PDF 与公众号中</span></div>
+          <div class="step"><span class="ix">04</span><span>线索靠 Excel 拼装,跟进归属不清</span></div>
+          <div class="risk-bar"><div class="r">耗时</div><div class="r">易遗漏</div><div class="r">难复用</div></div>
+        </div>
+        <div class="arrow"><div class="line"></div><div class="glyph">→</div><div class="line"></div></div>
+        <div class="col after">
+          <div class="facet"></div>
+          <div class="ov">未来 · Intel Radar Agent</div>
+          <h2>智能雷达链路</h2>
+          <div class="step"><span class="ix">01</span><span>规则与关键词配置,7×24 自动轮询权威平台</span></div>
+          <div class="step"><span class="ix">02</span><span>相关性评分 + 优先级排序,过滤无关噪声</span></div>
+          <div class="step"><span class="ix">03</span><span>输出"是否值得跟进"的结论与依据</span></div>
+          <div class="step"><span class="ix">04</span><span>企微 / 钉钉直推到对应跟进人</span></div>
+          <div class="risk-bar"><div class="r">实时</div><div class="r">可量化</div><div class="r">可追溯</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 01 · Diagnosis</span><span class="pn">04 / 16</span></div>
+  </section>
+
+  <!-- 05 PAIN 2 -->
+  <section class="pain" data-label="05 痛点二 标书编制">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <div>
+          <span class="eyebrow">Painpoint · 02 / 投标</span>
+          <div class="bar" style="margin-top:24px;"></div>
+          <h1 class="t">投标文件准备周期长,合规风险高</h1>
+          <div class="subtitle">资质、参数、条款需要反复核对,人工审核容易遗漏与冲突。</div>
+        </div>
+        <div class="stamp">P-02 · BIDDING</div>
+      </div>
+      <div class="compare">
+        <div class="col before">
+          <div class="ov">现状 · Manual assembly</div>
+          <h2>人工拼装流程</h2>
+          <div class="step"><span class="ix">01</span><span>解读招标文件,人工抽取关键条款与参数</span></div>
+          <div class="step"><span class="ix">02</span><span>历史标书复制粘贴,版本众多难以追溯</span></div>
+          <div class="step"><span class="ix">03</span><span>资质证书有效期靠记忆,过期不易发现</span></div>
+          <div class="step"><span class="ix">04</span><span>多人协作,文档冲突合并后留下漏洞</span></div>
+          <div class="risk-bar"><div class="r">遗漏</div><div class="r">冲突</div><div class="r">废标</div></div>
+        </div>
+        <div class="arrow"><div class="line"></div><div class="glyph">→</div><div class="line"></div></div>
+        <div class="col after">
+          <div class="facet"></div>
+          <div class="ov">未来 · Bidding Agent</div>
+          <h2>受控生成流程</h2>
+          <div class="step"><span class="ix">01</span><span>自动解析招标文件,抽取条款与风险</span></div>
+          <div class="step"><span class="ix">02</span><span>知识库行文风格 + 报价逻辑作为底料</span></div>
+          <div class="step"><span class="ix">03</span><span>规则库自动检查证照有效期与遗漏项</span></div>
+          <div class="step"><span class="ix">04</span><span>留痕版本控制,人工终审把关</span></div>
+          <div class="risk-bar"><div class="r">合规</div><div class="r">受控</div><div class="r">可追溯</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 01 · Diagnosis</span><span class="pn">05 / 16</span></div>
+  </section>
+
+  <!-- 06 PAIN 3 -->
+  <section class="pain" data-label="06 痛点三 管理决策">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <div>
+          <span class="eyebrow">Painpoint · 03 / 管理</span>
+          <div class="bar" style="margin-top:24px;"></div>
+          <h1 class="t">管理层无法快速获得可信答案</h1>
+          <div class="subtitle">外部情报、内部项目、历史文档分散在多个系统和部门。</div>
+        </div>
+        <div class="stamp">P-03 · BOSS</div>
+      </div>
+      <div class="compare">
+        <div class="col before">
+          <div class="ov">现状 · Data silos</div>
+          <h2>多系统数据孤岛</h2>
+          <div class="step"><span class="ix">A</span><span>OA 系统 · 项目立项与审批</span></div>
+          <div class="step"><span class="ix">B</span><span>共享盘 · 历史标书与方案文档</span></div>
+          <div class="step"><span class="ix">C</span><span>财务系统 · 合同与回款</span></div>
+          <div class="step"><span class="ix">D</span><span>邮件 / 微信 · 外部情报与口头汇报</span></div>
+          <div class="risk-bar"><div class="r">滞后</div><div class="r">不一致</div><div class="r">缺溯源</div></div>
+        </div>
+        <div class="arrow"><div class="line"></div><div class="glyph">→</div><div class="line"></div></div>
+        <div class="col after">
+          <div class="facet"></div>
+          <div class="ov">未来 · Unified Q&A</div>
+          <h2>统一问答入口</h2>
+          <div class="step"><span class="ix">01</span><span>自然语言提问,按权限跨系统检索</span></div>
+          <div class="step"><span class="ix">02</span><span>NL2SQL + 知识库联合作答</span></div>
+          <div class="step"><span class="ix">03</span><span>答案带溯源链接,可追到原始文档</span></div>
+          <div class="step"><span class="ix">04</span><span>支持移动端调用,会议室即问即答</span></div>
+          <div class="risk-bar"><div class="r">可信</div><div class="r">即时</div><div class="r">可解释</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 01 · Diagnosis</span><span class="pn">06 / 16</span></div>
+  </section>
+
+  <!-- 07 CASE A -->
+  <section class="case-stat" data-label="07 案例 招投标工程管理智能体">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Case Study · A / 已验证能力</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">招投标工程管理智能体已被验证</h1>
+        <div class="subtitle">在某工程客户落地的智能体,18 个月运行数据。</div>
+      </div>
+      <div class="nums">
+        <div class="num"><div class="lbl">DOC INGESTED</div><div class="v">2000<span class="u">+ 份</span></div><div class="desc">复杂工程文档整理 / 多模态知识图谱</div></div>
+        <div class="num"><div class="lbl">ONBOARDING</div><div class="v">30<span class="u">分钟</span></div><div class="desc">新手按步骤引导即可上手</div></div>
+        <div class="num"><div class="lbl">EXPORT</div><div class="v">3<span class="u">分钟</span></div><div class="desc">一键导出排版精美的 Word 报告</div></div>
+      </div>
+      <div class="nums" style="margin-bottom:36px;">
+        <div class="num"><div class="lbl">EFFICIENCY</div><div class="v">+275<span class="u">%</span></div><div class="desc">总体效率提升,远超传统流程</div></div>
+        <div class="num"><div class="lbl">OMISSION RATE</div><div class="v">≤2<span class="u">%</span></div><div class="desc">AI 交叉核验,疏漏率压到 2% 内</div></div>
+        <div class="num"><div class="lbl">REUSE</div><div class="v">100<span class="u">%</span></div><div class="desc">能力可平移到中电天恒投标场景</div></div>
+      </div>
+      <div class="pipe">
+        <div class="step"><div class="n">STEP · 01</div><div class="t">创建</div><div class="d">输入项目信息,步骤引导式建模</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP · 02</div><div class="t">生成</div><div class="d">智能范围界定,法规库实时同步</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP · 03</div><div class="t">导出</div><div class="d">全自动格式化,3 分钟出 Word</div></div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 02 · Case Studies</span><span class="pn">07 / 16</span></div>
+  </section>
+
+  <!-- 08 CASE B -->
+  <section class="case-nl" data-label="08 案例 NL2SQL 决策中枢">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Case Study · B / 决策中枢</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">让管理者用自然语言查询业务数据</h1>
+        <div class="subtitle">某大型集团多源 NL2SQL 决策中枢,可平移到老板助手。</div>
+      </div>
+
+      <div class="pipe">
+        <div class="facet"></div>
+
+        <div class="nl-q">
+          <span class="lbl">User · NL Query</span>
+          <span class="q">"本周有哪些值得重点跟进的项目信息?"</span>
+        </div>
+
+        <div>
+          <div class="chain">
+            <div class="node"><div class="ix">01</div><div class="nm">业务意图</div><div class="desc">解析诉求<br>定位问题域</div></div>
+            <div class="node"><div class="ix">02</div><div class="nm">表结构检索</div><div class="desc">企业 Schema<br>精确匹配</div></div>
+            <div class="node"><div class="ix">03</div><div class="nm">JOIN 逻辑</div><div class="desc">梳理多表<br>关联路径</div></div>
+            <div class="node"><div class="ix">04</div><div class="nm">SQL 编写</div><div class="desc">生成可执行<br>查询语句</div></div>
+            <div class="node"><div class="ix">05</div><div class="nm">语法校验</div><div class="desc">SQL Lint<br>执行回写</div></div>
+          </div>
+          <div class="chain-line">
+            <span class="tick" style="left:10%;"></span>
+            <span class="tick" style="left:30%;"></span>
+            <span class="tick" style="left:50%;"></span>
+            <span class="tick" style="left:70%;"></span>
+            <span class="tick" style="left:90%;"></span>
+          </div>
+        </div>
+
+        <div class="out">
+          <div class="o"><div class="k">SQL · Generated</div><div class="v" style="font-family: var(--da-font-mono); font-size: 16px; color: var(--da-ink-2);">SELECT p.name, p.deadline<br>FROM project p<br>WHERE p.status = 'tracking'</div></div>
+          <div class="o"><div class="k">Result · Visualized</div><div class="v">3 个项目本周到期<br>2 个高优先级跟进</div></div>
+          <div class="o"><div class="k">Trace · 溯源</div><div class="v">附原始字段<br>与权限审计链路</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 02 · Case Studies</span><span class="pn">08 / 16</span></div>
+  </section>
+
+  <!-- 09 SOLUTION OVERVIEW -->
+  <section class="arch" data-label="09 解决方案总览">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Solution · 总览</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">一套智能体中台,三类场景先落地</h1>
+        <div class="subtitle">复用既有底座,把情报、投标、管理三个场景串联起来。</div>
+      </div>
+
+      <div class="stack">
+        <div>
+          <div class="layer-label">SCENARIOS · 三类场景</div>
+          <div class="scenes">
+            <div class="scene"><div class="n">SCENE · 01</div><h3>情报雷达智能体</h3><div class="desc">7×24 自动感知商机,从公告 → 评分 → 优先级 → 跟进推送一气呵成。</div></div>
+            <div class="scene"><div class="n">SCENE · 02</div><h3>投标协同智能体</h3><div class="desc">解析招标文件、抽风险、生成任务卡、辅助方案初稿、自动核查证照。</div></div>
+            <div class="scene"><div class="n">SCENE · 03</div><h3>老板助手 · 基础版</h3><div class="desc">统一问答入口,跨数据源查询,带溯源的可信答案。</div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="layer-label">PLATFORM · 中台底座</div>
+          <div class="base">
+            <div class="ttl">企业智能体中台<span class="en">DragonAI Platform</span></div>
+            <div class="pieces">
+              <span class="piece">企业知识库</span>
+              <span class="piece">规则库</span>
+              <span class="piece">权限体系</span>
+              <span class="piece">数据处理管线</span>
+              <span class="piece">向量检索</span>
+              <span class="piece">私有化部署</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 03 · Solution</span><span class="pn">09 / 16</span></div>
+  </section>
+
+  <!-- 10 PIPELINE -->
+  <section class="pipeline" data-label="10 数据进入中台">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Pipeline · 数据治理</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">先把企业经验变成可复用资产</h1>
+        <div class="subtitle">收集 1–2 年历史资料,清洗 → 脱敏 → 向量化 → 注入知识库。</div>
+      </div>
+
+      <div class="top">
+        <div>
+          <div class="col-h">Inputs · 收集对象</div>
+          <div class="inputs">
+            <div class="input"><div class="pin"></div><div class="nm">1–2 年历史标书</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">资质证书全套</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">产品手册 / 标准方案</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">招标平台与关键词</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">投标流程与岗位名单</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">报价逻辑与历史成单</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="col-h">Method · 收集方式</div>
+          <div class="inputs">
+            <div class="input"><div class="pin"></div><div class="nm">驻场调研,业务专家共创</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">盘点共享盘与业务系统</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">骨干访谈,沉淀隐性经验</div></div>
+            <div class="input"><div class="pin"></div><div class="nm">分类签收,留痕可审计</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow">
+        <div class="col-h">Pipeline · 处理流程</div>
+        <div class="flow-row" style="margin-top:18px;">
+          <div class="flow-step"><div class="ix">01</div><div class="nm">收集</div><div class="en">COLLECT</div></div>
+          <div class="flow-step"><div class="ix">02</div><div class="nm">清洗</div><div class="en">CLEAN</div></div>
+          <div class="flow-step"><div class="ix">03</div><div class="nm">分类</div><div class="en">CLASSIFY</div></div>
+          <div class="flow-step"><div class="ix">04</div><div class="nm">脱敏</div><div class="en">REDACT</div></div>
+          <div class="flow-step"><div class="ix">05</div><div class="nm">向量化</div><div class="en">VECTORIZE</div></div>
+          <div class="flow-step"><div class="ix">06</div><div class="nm">入库</div><div class="en">INJECT</div></div>
+        </div>
+        <div class="results">
+          <div class="result"><div class="k">行文风格 · STYLE</div><div class="v">历史标书训练模型语气与报价逻辑</div></div>
+          <div class="result"><div class="k">核查规则 · RULES</div><div class="v">资质证书 → 自动化合规检查规则库</div></div>
+          <div class="result"><div class="k">语料底座 · CORPUS</div><div class="v">产品手册作为方案生成的基础语料</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 03 · Solution</span><span class="pn">10 / 16</span></div>
+  </section>
+
+  <!-- 11 SCENE 1 RADAR -->
+  <section class="scene-d" data-label="11 场景一 情报雷达智能体">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Scene · 01 / Intel Radar</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">把"找项目"变成 7×24 小时自动感知</h1>
+        <div class="subtitle">监测 → 评分 → 排序 → 推送,输出"是否值得跟进"。</div>
+      </div>
+      <div class="body-grid">
+        <div class="left">
+          <div class="lead">情报雷达智能体不止"抓信息",还会判断"值不值得跟进、为什么、谁来跟"。</div>
+          <div class="features">
+            <div class="feat"><span class="ix">F · 01</span><span class="txt">监测官方招标平台与权威信息源</span></div>
+            <div class="feat"><span class="ix">F · 02</span><span class="txt">关键词 + 规则库轮询,7×24 小时不停</span></div>
+            <div class="feat"><span class="ix">F · 03</span><span class="txt">相关性评分 + 优先级排序</span></div>
+            <div class="feat"><span class="ix">F · 04</span><span class="txt">结论:是否跟进 / 为什么 / 谁负责</span></div>
+            <div class="feat"><span class="ix">F · 05</span><span class="txt">企业微信、钉钉直推到对应跟进人</span></div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="mock mock-radar">
+            <div class="header"><div class="t">情报雷达 · 今日商机</div><div class="live">LIVE 监测中</div></div>
+            <div class="item"><div class="pri">P1</div><div class="ttl">国家电网某省公司变电站智能巡检系统采购<span class="src">SOURCE · 中国招标投标公共服务平台 · 14:32</span></div><div class="score">相关性<br><span class="pct">94%</span></div></div>
+            <div class="item"><div class="pri">P1</div><div class="ttl">某市供电公司配网自动化改造项目公开招标<span class="src">SOURCE · 政府采购网 · 11:08</span></div><div class="score">相关性<br><span class="pct">88%</span></div></div>
+            <div class="item"><div class="pri">P2</div><div class="ttl">省级电力交易中心数据中台建设公告<span class="src">SOURCE · 行业协会 · 09:51</span></div><div class="score">相关性<br><span class="pct">76%</span></div></div>
+            <div class="item"><div class="pri">P3</div><div class="ttl">某地能源局新型电力系统标准征求意见稿<span class="src">SOURCE · 政策门户 · 昨日</span></div><div class="score">相关性<br><span class="pct">62%</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 03 · Solution</span><span class="pn">11 / 16</span></div>
+  </section>
+
+  <!-- 12 SCENE 2 BIDDING -->
+  <section class="scene-d" data-label="12 场景二 投标协同智能体">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Scene · 02 / Bidding Agent</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">让标书从"人工拼装"变成"受控生成"</h1>
+        <div class="subtitle">解析 → 生成 → 审核 → 终审,留痕可追溯。</div>
+      </div>
+      <div class="body-grid">
+        <div class="left">
+          <div class="lead">智能体不替代终审,而是把可机械化的部分交给系统,让人专注判断。</div>
+          <div class="features">
+            <div class="feat"><span class="ix">F · 01</span><span class="txt">自动解析招标文件,抽取关键条款与风险点</span></div>
+            <div class="feat"><span class="ix">F · 02</span><span class="txt">生成投标任务卡,分发到岗到人</span></div>
+            <div class="feat"><span class="ix">F · 03</span><span class="txt">基于知识库辅助生成技术方案与商务条款初稿</span></div>
+            <div class="feat"><span class="ix">F · 04</span><span class="txt">规则库自动核查遗漏项与证照有效期</span></div>
+            <div class="feat"><span class="ix">F · 05</span><span class="txt">人工终审,系统留痕版本可回溯</span></div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="mock mock-tasks">
+            <div class="step-row"><div class="s">解析</div><div class="s active">生成</div><div class="s">审核</div><div class="s">终审</div></div>
+            <h4>合规与遗漏项 · 自动核查</h4>
+            <div class="check"><span class="glyph">✓</span><span>ISO9001 质量管理体系认证</span><span class="tag">2027.05 有效</span></div>
+            <div class="check"><span class="glyph">✓</span><span>电力工程施工总承包二级资质</span><span class="tag">2026.11 有效</span></div>
+            <div class="check warn"><span class="glyph">!</span><span>安全生产许可证(即将到期)</span><span class="tag">28 天后</span></div>
+            <div class="check"><span class="glyph">✓</span><span>近三年类似业绩证明 · 5 项</span><span class="tag">已附件</span></div>
+            <div class="check warn"><span class="glyph">!</span><span>技术参数:响应时间 ≤ 200ms</span><span class="tag">需复核</span></div>
+            <div class="check"><span class="glyph">✓</span><span>商务条款:付款节点匹配</span><span class="tag">通过</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 03 · Solution</span><span class="pn">12 / 16</span></div>
+  </section>
+
+  <!-- 13 SCENE 3 BOSS -->
+  <section class="scene-d" data-label="13 场景三 老板助手">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Scene · 03 / Boss Assistant</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">一个入口,查项目、风险与进度</h1>
+        <div class="subtitle">自然语言提问,带溯源的可信答案。</div>
+      </div>
+      <div class="body-grid">
+        <div class="left">
+          <div class="lead">打通情报雷达与投标协同的数据,管理层可以直接用一句话拿到结论。</div>
+          <div class="features">
+            <div class="feat"><span class="ix">F · 01</span><span class="txt">自然语言查询近期截止项目</span></div>
+            <div class="feat"><span class="ix">F · 02</span><span class="txt">重点跟进商机的状态与负责人</span></div>
+            <div class="feat"><span class="ix">F · 03</span><span class="txt">历史标书与方案依据,自动调取</span></div>
+            <div class="feat"><span class="ix">F · 04</span><span class="txt">答案附溯源链接,可追到原始文档</span></div>
+            <div class="feat"><span class="ix">F · 05</span><span class="txt">权限体系按岗位返回不同细节</span></div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="mock mock-boss">
+            <div class="bubble q">"最近有哪些投标项目快到截止时间?"</div>
+            <div class="answer">
+              <div class="lbl">老板助手 · 回答</div>
+              <div class="row"><span>某省变电站智能巡检系统采购</span><span class="deadline">5 天</span></div>
+              <div class="row"><span>某市配网自动化改造项目</span><span class="deadline">8 天</span></div>
+              <div class="row"><span>某省电力交易中心数据中台</span><span class="deadline">12 天</span></div>
+              <div class="src">数据源 · 招标平台 · 投标协同 · 历史标书</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 03 · Solution</span><span class="pn">13 / 16</span></div>
+  </section>
+
+  <!-- 14 RURAL -->
+  <section class="rural" data-label="14 农村电商 AI 化">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Extension · 农村电商 AI 化</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">从高频、刚需、易上手的环节切入</h1>
+      </div>
+      <div class="lead">农村电商最大的痛点是数字素养不足:选品、文案、视频、客服运营门槛高。我们建议开发"农商专属智能体矩阵",让通用大模型的随意性,被产品化的智能体边界替代。</div>
+      <div class="matrix">
+        <div class="agent">
+          <div class="n">AGENT · 01</div>
+          <h3>选品洞察<br>智能体</h3>
+          <div class="en">Product Discovery</div>
+          <div class="desc">分析平台趋势与品类机会,辅助农户判断什么值得卖、什么不值得卖。</div>
+          <div class="pin">High Frequency</div>
+        </div>
+        <div class="agent">
+          <div class="n">AGENT · 02</div>
+          <h3>内容生成<br>智能体</h3>
+          <div class="en">Content Studio</div>
+          <div class="desc">一键生成符合平台调性的营销文案与短视频脚本,降低创作门槛。</div>
+          <div class="pin">Just Need</div>
+        </div>
+        <div class="agent">
+          <div class="n">AGENT · 03</div>
+          <h3>智能客服<br>智能体</h3>
+          <div class="en">Customer Service</div>
+          <div class="desc">全天候自动回复常见问题,稳定复用,服从管理边界。</div>
+          <div class="pin">Always On</div>
+        </div>
+        <div class="agent">
+          <div class="n">AGENT · 04</div>
+          <h3>每日农产品<br>简报</h3>
+          <div class="en">Daily Brief</div>
+          <div class="desc">基础版引流工具,推送行情、政策、应季信息,快速建立认知。</div>
+          <div class="pin">Lead Funnel</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Section 04 · Rural</span><span class="pn">14 / 16</span></div>
+  </section>
+
+  <!-- 15 ROADMAP -->
+  <section class="road" data-label="15 合作路径">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Roadmap · 合作路径</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">联合研究院打造可复制试点样板</h1>
+        <div class="subtitle">从课程共建到商业闭环,六步走完一个完整循环。</div>
+      </div>
+      <div class="stages">
+        <div class="stage"><div class="ph">PHASE · 01</div><h3>课程共建</h3><div class="d">与浙大纳米研究院联合开发实操培训课程</div></div>
+        <div class="stage"><div class="ph">PHASE · 02</div><h3>农户/企业试点</h3><div class="d">选取有基础的农户与企业骨干进入试点</div></div>
+        <div class="stage"><div class="ph">PHASE · 03</div><h3>标杆案例</h3><div class="d">沉淀可被复用的方法论与可见的成果</div></div>
+        <div class="stage"><div class="ph">PHASE · 04</div><h3>基础版引流</h3><div class="d">免费基础智能体快速建立认知与影响力</div></div>
+        <div class="stage"><div class="ph">PHASE · 05</div><h3>专业版服务</h3><div class="d">面向合作社与农业企业推出付费专业版</div></div>
+        <div class="stage"><div class="ph">PHASE · 06</div><h3>商业闭环</h3><div class="d">形成"研究 → 试点 → 案例 → 商业"循环</div></div>
+      </div>
+      <div class="axis">
+        <span class="tick" style="left:0%;"></span>
+        <span class="tick" style="left:20%;"></span>
+        <span class="tick" style="left:40%;"></span>
+        <span class="tick" style="left:60%;"></span>
+        <span class="tick" style="left:80%;"></span>
+        <span class="tick" style="left:100%; transform: translateX(-1px);"></span>
+      </div>
+      <div class="axis-labels"><span>共建启动</span><span>试点验证</span><span>规模复制</span></div>
+    </div>
+    <div class="foot"><span>Section 05 · Roadmap</span><span class="pn">15 / 16</span></div>
+  </section>
+
+  <!-- 16 CLOSE -->
+  <section class="close" data-label="16 结尾">
+    <div class="br"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br2"></i></div>
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <span class="eyebrow">Closing · 下一步</span>
+      <h1>从资料对接<br>到<span class="red">可落地试点</span></h1>
+      <div class="sub">以中电天恒为企业智能体样板,以农村电商为社会价值延展场景。</div>
+
+      <div class="duo">
+        <div class="pillar">
+          <div class="facet"></div>
+          <div class="ov">PILLAR · 01 / Enterprise</div>
+          <h3>企业智能体样板</h3>
+          <div class="d">以中电天恒为首个落地客户,跑通情报雷达 / 投标协同 / 老板助手三场景,沉淀可复制方法论。</div>
+        </div>
+        <div class="pillar">
+          <div class="facet"></div>
+          <div class="ov">PILLAR · 02 / Social</div>
+          <h3>农村电商延展</h3>
+          <div class="d">与浙大纳米研究院联合,把企业智能体能力下沉到农户与合作社,让数字红利触达更多人。</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>烛龙智元 · DragonAI / Thank you</span><span class="pn">16 / 16</span></div>
+  </section>
+
+</deck-stage>
+</body>
+</html>

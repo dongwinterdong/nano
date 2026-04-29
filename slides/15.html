@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Slide 15 · 15 合作路径</title>
+<meta charset="utf-8">
+<title>浙大纳米研究院对接方案 · 烛龙智元</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" id="__main_css">
+<script src="deck-stage.js"></script>
+<script>
+// ============================================================
+// AUTO-RELOAD — multi-strategy
+// 1) Poll styles.css contents (hash) — hot-swap <link> if changed
+// 2) Poll index.html contents (hash) — hard reload if changed
+// 3) Reload on tab focus / visibility change
+// ============================================================
+(function () {
+  if (window.top !== window.self) {
+    // running inside an iframe (preview pane) — still want to refresh
+  }
+
+  function hash(s) {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+    return h >>> 0;
+  }
+
+  const state = { 'styles.css': null, 'index.html': null };
+
+  async function fetchText(path) {
+    const r = await fetch(path + '?_v=' + Date.now(), { cache: 'no-store' });
+    return await r.text();
+  }
+
+  function hotSwapCSS() {
+    const link = document.getElementById('__main_css');
+    if (!link) return;
+    const fresh = link.cloneNode();
+    fresh.href = 'styles.css?_v=' + Date.now();
+    fresh.onload = () => { try { link.remove(); } catch (e) {} };
+    link.parentNode.insertBefore(fresh, link.nextSibling);
+    fresh.id = '__main_css';
+  }
+
+  async function poll() {
+    try {
+      const css = await fetchText('styles.css');
+      const cssHash = hash(css);
+      if (state['styles.css'] !== null && state['styles.css'] !== cssHash) {
+        console.log('[autoreload] styles.css changed — hot-swapping');
+        hotSwapCSS();
+      }
+      state['styles.css'] = cssHash;
+    } catch (e) {}
+    try {
+      const html = await fetchText('index.html');
+      const htmlHash = hash(html);
+      if (state['index.html'] !== null && state['index.html'] !== htmlHash) {
+        console.log('[autoreload] index.html changed — hard reloading');
+        location.reload();
+        return;
+      }
+      state['index.html'] = htmlHash;
+    } catch (e) {}
+  }
+
+  setInterval(poll, 1200);
+  poll();
+
+  // Strategy 3: when the user comes back to the tab, force re-poll immediately
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) poll();
+  });
+  window.addEventListener('focus', poll);
+})();
+</script>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+<section class="road" data-label="15 合作路径">
+    <div class="brand-mark"><img src="assets/logo-dragonai-full.png"><span class="nm">烛龙智元 <span class="en">DragonAI</span></span></div>
+    <div class="frame">
+      <div class="head">
+        <span class="eyebrow">Roadmap · 合作路径</span>
+        <div class="bar" style="margin-top:24px;"></div>
+        <h1 class="t">联合研究院打造可复制试点样板</h1>
+        <div class="subtitle">从课程共建到商业闭环,六步走完一个完整循环。</div>
+      </div>
+      <div class="stages">
+        <div class="stage"><div class="ph">PHASE · 01</div><h3>课程共建</h3><div class="d">与浙大纳米研究院联合开发实操培训课程</div></div>
+        <div class="stage"><div class="ph">PHASE · 02</div><h3>农户/企业试点</h3><div class="d">选取有基础的农户与企业骨干进入试点</div></div>
+        <div class="stage"><div class="ph">PHASE · 03</div><h3>标杆案例</h3><div class="d">沉淀可被复用的方法论与可见的成果</div></div>
+        <div class="stage"><div class="ph">PHASE · 04</div><h3>基础版引流</h3><div class="d">免费基础智能体快速建立认知与影响力</div></div>
+        <div class="stage"><div class="ph">PHASE · 05</div><h3>专业版服务</h3><div class="d">面向合作社与农业企业推出付费专业版</div></div>
+        <div class="stage"><div class="ph">PHASE · 06</div><h3>商业闭环</h3><div class="d">形成"研究 → 试点 → 案例 → 商业"循环</div></div>
+      </div>
+      <div class="axis">
+        <span class="tick" style="left:0%;"></span>
+        <span class="tick" style="left:20%;"></span>
+        <span class="tick" style="left:40%;"></span>
+        <span class="tick" style="left:60%;"></span>
+        <span class="tick" style="left:80%;"></span>
+        <span class="tick" style="left:100%; transform: translateX(-1px);"></span>
+      </div>
+      <div class="axis-labels"><span>共建启动</span><span>试点验证</span><span>规模复制</span></div>
+    </div>
+    <div class="foot"><span>Section 05 · Roadmap</span><span class="pn">15 / 16</span></div>
+  </section>
+</deck-stage>
+</body>
+</html>
